@@ -147,6 +147,12 @@ def gate_ok(line):
         return False
     if "\n" in line or "\r" in line:
         return False
+    # A one-line review must be exactly one line with no stray
+    # whitespace: no trailing space after the final word, no leading
+    # space before the first. The winning line is printed verbatim,
+    # so any padding here would be part of the review itself.
+    if line != line.strip():
+        return False
     line.encode("utf-8")  # raises on non-UTF-8 (cannot happen for str)
     return True
 
